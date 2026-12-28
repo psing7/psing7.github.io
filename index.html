@@ -114,12 +114,14 @@
   }
   .hero .tagline{
     margin-top:22px;
-    font-size:24px;
-    font-family:'PT Serif', serif;
-    font-style:italic;
-    line-height:1.4;
+    font-size:clamp(24px, 2.4vw, 28px);
+    font-family:Georgia, 'Times New Roman', serif;
+    font-style:normal;
+    font-weight:400;
+    line-height:1.45;
+    letter-spacing:-0.015em;
     color:var(--ink);
-    max-width:32ch; /* Increased from 20ch to stretch under the name */
+    max-width:32ch;
   }
   .hero .meta{
     margin-top:26px;
@@ -288,7 +290,7 @@
 
   @media (max-width:719px){
     .exp-summary{align-items:flex-start; flex-direction:column; gap:12px;}
-    .exp-head-side{width:100%; justify-content:space-between; padding-left:20px;}
+    .exp-head-side{width:100%; justify-content:flex-end; padding-left:20px;}
   }
 
   /* ---------- projects ---------- */
@@ -318,7 +320,7 @@
   details.proj-card:nth-child(3) .tag{--tagbg:var(--c-lavender);}
   details.proj-card:nth-child(4) .tag{--tagbg:var(--c-amber);}
   .proj-card h3{font-size:20px; margin-top:8px;}
-  .proj-card .when{font-family:'Libre Franklin', sans-serif; font-size:12px; color:var(--ink-soft); margin-top:4px;}
+  .proj-card .project-context{font-family:'Libre Franklin', sans-serif; font-size:12px; color:var(--ink-soft); margin-top:4px;}
   .proj-content{
     margin-top:18px; padding-top:16px; border-top:1px solid var(--line);
   }
@@ -345,8 +347,14 @@
     border-radius:var(--radius); padding:30px;
   }
   .edu-card .school{font-family:'Libre Franklin', sans-serif; font-weight:800; font-size:22px;}
-  .edu-card .degree{font-size:15px; color:var(--ink-soft); margin-top:6px;}
-  .edu-card .gpa{font-family:'Libre Franklin', sans-serif; font-size:13px; margin-top:14px; color:var(--indigo);}
+  .degree-row{display:flex; align-items:baseline; justify-content:space-between; gap:16px 24px; margin-top:12px;}
+  .edu-card .degree{font-size:18px; font-weight:600; line-height:1.5; color:var(--ink);}
+  .degree-dates{flex:none; font-size:15px; line-height:1.5; color:var(--ink-soft); text-align:right;}
+  .edu-card .gpa{font-family:'Libre Franklin', sans-serif; font-size:17px; font-weight:600; margin-top:12px; color:var(--indigo);}
+  @media(max-width:719px){
+    .degree-row{flex-direction:column; gap:6px;}
+    .degree-dates{text-align:right; align-self:flex-end;}
+  }
   .coursework-label{margin:24px 0 12px; font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--indigo);}
   .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:0;}
   .chip{
@@ -530,6 +538,54 @@
   .contact-links a:nth-child(3):hover{background:var(--c-coral); border-color:var(--c-coral); color:#fff;}
 
   #about, #experience, #projects, #education, #leadership, #skills{scroll-margin-top:90px;}
+  /* Dates share a right-hand column across cards. */
+  .date-side{display:flex; align-items:center; justify-content:flex-end; gap:14px; flex:none; margin-left:auto;}
+  .item-date{font-family:'Libre Franklin', sans-serif; font-size:13px; font-weight:400; color:var(--ink-soft); text-align:right; white-space:nowrap;}
+  .proj-summary{gap:20px;}
+  .campus-summary .date-side .exp-chevron{width:20px;}
+  @media(max-width:719px){
+    summary.proj-summary{align-items:stretch; flex-direction:column; gap:12px;}
+    .campus-summary{flex-wrap:wrap;}
+    .campus-summary .date-side{width:100%;}
+    .campus-heading{flex-basis:calc(100% - 60px);}
+  }
+  /* Shared type hierarchy for experience, project, and campus cards. */
+  :root{--card-title-size:20px; --card-subtitle-size:15px; --card-meta-size:13px; --card-body-size:14.5px;}
+  .exp-head-main .org, .proj-card h3, .campus-org{
+    font-family:'Libre Franklin', sans-serif; font-size:var(--card-title-size);
+    font-weight:800; line-height:1.3; letter-spacing:-.01em;
+  }
+  .exp-head-main .role, .proj-card .project-context, .campus-role{
+    font-family:'Libre Franklin', sans-serif; font-size:var(--card-subtitle-size);
+    font-weight:600; line-height:1.5; color:var(--ink-soft); letter-spacing:normal;
+  }
+  .exp-head-main{gap:6px; min-width:0;}
+  .proj-card .project-context{margin-top:6px;}
+  .campus-heading{gap:6px;}
+  .exp-head-side .when, .item-date, .degree-dates, .exp-meta .location{
+    font-family:'Libre Franklin', sans-serif; font-size:var(--card-meta-size);
+    font-weight:400; line-height:1.5; color:var(--ink-soft); text-align:right;
+  }
+  .exp-meta{display:flex; flex-direction:column; gap:4px; text-align:right;}
+  .exp-head-side{flex:none; margin-left:auto;}
+  .exp-summary{gap:24px;}
+  .exp-body li, .proj-card li, .campus-body li{font-size:var(--card-body-size); line-height:1.65;}
+  .exp-body ul, .proj-card ul, .campus-body ul{gap:9px;}
+  .exp-item, details.proj-card{padding:24px 26px; border-radius:var(--radius-sm);}
+  .exp-list, .proj-grid{gap:16px;}
+  .exp-chevron{font-size:12px; width:20px; height:20px; flex:none; color:var(--indigo);}
+  summary.exp-summary:focus-visible, summary.proj-summary:focus-visible{
+    outline:2px solid var(--c-sage); outline-offset:6px; border-radius:4px;
+  }
+  @media(max-width:719px){
+    .exp-summary{gap:12px;}
+    .exp-head-side{padding-left:0;}
+  }
+  @media(max-width:540px){
+    :root{--card-title-size:18px;}
+    .campus-org{font-size:var(--card-title-size);}
+    .exp-item, details.proj-card{padding:20px;}
+  }
 </style>
 </head>
 <body>
@@ -613,7 +669,7 @@
       <div class="about-text">
         <p class="about-greeting">Hi there, I'm Prisha! 👋</p>
         <p>
-          I'm a junior studying Computer Science and Mathematics at UIUC, with a minor in Statistics.
+          I'm a senior studying Computer Science and Mathematics at UIUC, with a minor in Statistics.
           I like turning messy problems, in code, data, or systems, into ones I can actually solve.
         </p>
         <p>
@@ -639,10 +695,10 @@
         <summary class="exp-summary">
           <div class="exp-head-main">
             <div class="org">Dow Inc.</div>
-            <div class="role">Incoming Software Engineer Intern · Champaign, IL</div>
+            <div class="role">Incoming Software Engineer Intern</div>
           </div>
           <div class="exp-head-side">
-            <div class="when">Jan 2027 – May 2027</div>
+            <div class="exp-meta"><div class="when">Jan 2027 – May 2027</div><div class="location">Champaign, IL</div></div>
             <div class="exp-chevron">▼</div>
           </div>
         </summary>
@@ -657,10 +713,10 @@
         <summary class="exp-summary">
           <div class="exp-head-main">
             <div class="org">Oracle Cloud Infrastructure (OCI)</div>
-            <div class="role">Software Engineer Intern · Seattle, WA</div>
+            <div class="role">Software Engineer Intern</div>
           </div>
           <div class="exp-head-side">
-            <div class="when">May 2026 – Aug 2026</div>
+            <div class="exp-meta"><div class="when">May 2026 – Aug 2026</div><div class="location">Seattle, WA</div></div>
             <div class="exp-chevron">▼</div>
           </div>
         </summary>
@@ -678,10 +734,10 @@
         <summary class="exp-summary">
           <div class="exp-head-main">
             <div class="org">Cognizant × AWS</div>
-            <div class="role">Artificial Intelligence Intern · Chicago, IL</div>
+            <div class="role">Artificial Intelligence Intern</div>
           </div>
           <div class="exp-head-side">
-            <div class="when">Jan 2026 – May 2026</div>
+            <div class="exp-meta"><div class="when">Jan 2026 – May 2026</div><div class="location">Chicago, IL</div></div>
             <div class="exp-chevron">▼</div>
           </div>
         </summary>
@@ -698,10 +754,10 @@
         <summary class="exp-summary">
           <div class="exp-head-main">
             <div class="org">Golub Capital</div>
-            <div class="role">Software Engineer Intern · Chicago, IL</div>
+            <div class="role">Software Engineer Intern</div>
           </div>
           <div class="exp-head-side">
-            <div class="when">Jun 2025 – Oct 2025</div>
+            <div class="exp-meta"><div class="when">Jun 2025 – Oct 2025</div><div class="location">Chicago, IL</div></div>
             <div class="exp-chevron">▼</div>
           </div>
         </summary>
@@ -717,10 +773,10 @@
         <summary class="exp-summary">
           <div class="exp-head-main">
             <div class="org">University of Illinois Urbana-Champaign</div>
-            <div class="role">Undergraduate Teaching Assistant · Urbana, IL</div>
+            <div class="role">Undergraduate Teaching Assistant</div>
           </div>
           <div class="exp-head-side">
-            <div class="when">Aug 2024 – Present</div>
+            <div class="exp-meta"><div class="when">Aug 2024 – Present</div><div class="location">Urbana, IL</div></div>
             <div class="exp-chevron">▼</div>
           </div>
         </summary>
@@ -745,9 +801,9 @@
           <div>
             <div class="tag">Systems / C++</div>
             <h3>Lossless PCAP Compression</h3>
-            <div class="when">FinTech Lab @ UIUC — Jan 2025 – May 2025</div>
+            <div class="project-context">FinTech Lab @ UIUC</div>
           </div>
-          <div class="exp-chevron">▼</div>
+          <div class="date-side"><span class="item-date">Jan 2025 – May 2025</span><div class="exp-chevron">▼</div></div>
         </summary>
         <div class="proj-content">
           <ul>
@@ -764,9 +820,9 @@
           <div>
             <div class="tag">Applied Math · Research</div>
             <h3>Spatial Spreading of Altruism</h3>
-            <div class="when">Illinois Geometry Lab — Jan 2025 – May 2025</div>
+            <div class="project-context">Illinois Geometry Lab</div>
           </div>
-          <div class="exp-chevron">▼</div>
+          <div class="date-side"><span class="item-date">Jan 2025 – May 2025</span><div class="exp-chevron">▼</div></div>
         </summary>
         <div class="proj-content">
           <ul>
@@ -783,9 +839,9 @@
           <div>
             <div class="tag">Data Analytics and AI Chatbot</div>
             <h3>Lollapalooza Chatbot</h3>
-            <div class="when">Independent Project — TE 440, Spring 2026</div>
+            <div class="project-context">Independent Project · TE 440</div>
           </div>
-          <div class="exp-chevron">▼</div>
+          <div class="date-side"><span class="item-date">Spring 2026</span><div class="exp-chevron">▼</div></div>
         </summary>
         <div class="proj-content">
           <ul>
@@ -805,9 +861,9 @@
           <div>
             <div class="tag">Personal Project · Web App</div>
             <h3>Flow Slider</h3>
-            <div class="when">Independent Project — 2025</div>
+            <div class="project-context">Independent Project</div>
           </div>
-          <div class="exp-chevron">▼</div>
+          <div class="date-side"><span class="item-date">Jul 2025</span><div class="exp-chevron">▼</div></div>
         </summary>
         <div class="proj-content">
           <ul>
@@ -833,7 +889,10 @@
     </div>
     <div class="edu-card fade">
       <div class="school">University of Illinois Urbana-Champaign</div>
-      <div class="degree">B.S. Computer Science and Mathematics, Minor in Statistics — Aug 2023 – May 2027</div>
+      <div class="degree-row">
+        <div class="degree">B.S. Computer Science and Mathematics, Minor in Statistics</div>
+        <div class="degree-dates">Aug 2023 – May 2027</div>
+      </div>
       <div class="gpa">GPA 3.94 / 4.0</div>
       <div class="edu-honors">
         <h4>Honors &amp; programs</h4>
@@ -842,7 +901,7 @@
           <li>James Scholar</li>
           <li>Engineering City Scholar</li>
           <li>Computer Science Student Ambassador &amp; Research Scholar</li>
-          <li>IMC Prosperity · Top 1% globally (team)</li>
+          <li>IMC Prosperity · Top 1% globally</li>
         </ul>
       </div>
       <h4 class="coursework-label">Relevant coursework</h4>
@@ -893,32 +952,32 @@
       <details class="campus-item">
         <summary class="campus-summary">
           <span class="lead-mark" aria-hidden="true">01</span>
-          <span class="campus-heading"><span class="campus-org">Women in Computer Science</span><span class="campus-role">Corporate Committee Board Member · Aug 2023 – Aug 2024</span></span>
-          <span class="exp-chevron" aria-hidden="true">▼</span>
+          <span class="campus-heading"><span class="campus-org">Women in Computer Science</span><span class="campus-role">Corporate Committee Board Member</span></span>
+          <span class="date-side"><span class="item-date">Aug 2023 – Aug 2024</span><span class="exp-chevron" aria-hidden="true">▼</span></span>
         </summary>
         <div class="campus-body"><ul><li>Secured $25K+ in corporate partnerships for 100+ female members of Women in Computer Science at UIUC via outreach to Google, Uber, and IMC Trading.</li></ul></div>
       </details>
       <details class="campus-item">
         <summary class="campus-summary">
           <span class="lead-mark" aria-hidden="true">02</span>
-          <span class="campus-heading"><span class="campus-org">Disruption Lab</span><span class="campus-role">Technical Project Manager · Jan 2024 – Dec 2024</span></span>
-          <span class="exp-chevron" aria-hidden="true">▼</span>
+          <span class="campus-heading"><span class="campus-org">Disruption Lab</span><span class="campus-role">Technical Project Manager</span></span>
+          <span class="date-side"><span class="item-date">Jan 2024 – Dec 2024</span><span class="exp-chevron" aria-hidden="true">▼</span></span>
         </summary>
         <div class="campus-body"><ul><li>Led a team of 6 in the Gies College of Business Disruption Lab; designed an agentic AI chatbot for diabetes patients for client OSF Healthcare using AWS Lambda.</li></ul></div>
       </details>
       <details class="campus-item">
         <summary class="campus-summary">
           <span class="lead-mark" aria-hidden="true">03</span>
-          <span class="campus-heading"><span class="campus-org">CS 124</span><span class="campus-role">Project Manager · Aug 2024 – Dec 2024</span></span>
-          <span class="exp-chevron" aria-hidden="true">▼</span>
+          <span class="campus-heading"><span class="campus-org">CS 124 (Object-Oriented Programming)</span><span class="campus-role">Project Manager</span></span>
+          <span class="date-side"><span class="item-date">Aug 2024 – Dec 2024</span><span class="exp-chevron" aria-hidden="true">▼</span></span>
         </summary>
         <div class="campus-body"><ul><li>Helped CS 124 students engage with the community and explore their interests through hands-on programming.</li><li>Supported practical programming skill development and provided in-depth mentorship.</li></ul></div>
       </details>
       <details class="campus-item">
         <summary class="campus-summary">
           <span class="lead-mark" aria-hidden="true">04</span>
-          <span class="campus-heading"><span class="campus-org">Applied Technologies for Learning in the Arts &amp; Sciences (ATLAS)</span><span class="campus-role">Web Development Intern · Aug 2024 – Dec 2024</span></span>
-          <span class="exp-chevron" aria-hidden="true">▼</span>
+          <span class="campus-heading"><span class="campus-org">Applied Technologies for Learning in the Arts &amp; Sciences (ATLAS)</span><span class="campus-role">Web Development Intern</span></span>
+          <span class="date-side"><span class="item-date">Aug 2024 – Dec 2024</span><span class="exp-chevron" aria-hidden="true">▼</span></span>
         </summary>
         <div class="campus-body"><ul><li>Designed, developed, and modified websites using Adobe Dreamweaver, Drupal, WordPress, HTML, CSS, and JavaScript.</li><li>Tested websites for accessibility, trained clients on content management, and created documentation for future developers.</li></ul></div>
       </details>
