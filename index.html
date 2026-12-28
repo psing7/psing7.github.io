@@ -216,15 +216,10 @@
   .about-greeting{font-family:'Libre Franklin', sans-serif; font-weight:800; font-size:24px; margin:0 0 10px;}
   .about-text p{font-size:16.5px; line-height:1.7; color:var(--ink-soft); max-width:56ch; margin:0;}
   .about-text p + p{margin-top:14px;}
-  .honors{list-style:none; margin:32px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px;}
-  .honors li{
-    font-size:14px; padding:12px 14px; background:var(--t-amber);
-    border-left:3px solid var(--c-amber); border-radius:0 var(--radius-sm) var(--radius-sm) 0;
-  }
 
   /* ---------- experience ---------- */
   .exp-list{display:flex; flex-direction:column; gap:16px;}
-  details.exp-item{
+  .exp-item{
     background:#FFFFFF;
     border:1px solid var(--line);
     border-radius:var(--radius-sm);
@@ -235,14 +230,14 @@
     box-shadow:0 8px 24px -10px rgba(0,0,0,0.08);
     border-color:var(--line-strong);
   }
-  summary.exp-summary{
+  .exp-summary{
     list-style:none;
-    cursor:pointer;
     display:flex;
     justify-content:space-between;
     align-items:center;
     user-select:none;
   }
+  summary.exp-summary{cursor:pointer;}
   summary.exp-summary::-webkit-details-marker{display:none;}
   .exp-head-main{display:flex; flex-direction:column; gap:2px;}
   
@@ -260,10 +255,12 @@
     content:""; width:10px; height:10px; border-radius:3px; flex:none;
     background:var(--dot, var(--c-blue));
   }
-  details.exp-item:nth-child(1) .org{--dot:var(--c-amber);}
-  details.exp-item:nth-child(2) .org{--dot:var(--c-coral);}
-  details.exp-item:nth-child(3) .org{--dot:var(--c-sage);}
-  details.exp-item:nth-child(4) .org{--dot:var(--c-lavender);}
+  .exp-item:nth-child(1) .org{--dot:var(--c-amber);}
+  .exp-item:nth-child(2) .org{--dot:var(--c-coral);}
+  .exp-item:nth-child(3) .org{--dot:var(--c-sage);}
+  .exp-item:nth-child(4) .org{--dot:var(--c-lavender);}
+
+  .exp-item:nth-child(5) .org{--dot:var(--c-blue);}
 
   .exp-head-main .role{
     font-family:'Libre Franklin', sans-serif; 
@@ -288,6 +285,11 @@
   .exp-body ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:9px;}
   .exp-body li{font-size:14.5px; line-height:1.6; color:var(--ink-soft);}
   .exp-body li b{color:var(--ink); font-weight:600;}
+
+  @media (max-width:719px){
+    .exp-summary{align-items:flex-start; flex-direction:column; gap:12px;}
+    .exp-head-side{width:100%; justify-content:space-between; padding-left:20px;}
+  }
 
   /* ---------- projects ---------- */
   .proj-grid{display:flex; flex-direction:column; gap:20px;}
@@ -345,11 +347,36 @@
   .edu-card .school{font-family:'Libre Franklin', sans-serif; font-weight:800; font-size:22px;}
   .edu-card .degree{font-size:15px; color:var(--ink-soft); margin-top:6px;}
   .edu-card .gpa{font-family:'Libre Franklin', sans-serif; font-size:13px; margin-top:14px; color:var(--indigo);}
-  .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .coursework-label{margin:24px 0 12px; font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--indigo);}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:0;}
   .chip{
     font-family:'Libre Franklin', sans-serif; font-size:11.5px;
     padding:6px 12px; border-radius:999px; color:#1B1C1E; background:var(--t-sage);
   }
+
+  .edu-honors{margin:24px 0;}
+  .edu-honors h4{margin:0 0 12px; font-family:inherit; font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--indigo);}
+  .edu-honors ul{display:flex; flex-wrap:wrap; gap:9px; list-style:none; padding:0; margin:0;}
+  .edu-honors li{padding:8px 12px; background:var(--t-sage); border:1px solid #CEDCFA; border-radius:8px; color:var(--indigo-deep); font-size:13px; font-weight:600; line-height:1.5;}
+  .edu-leadership{margin-top:24px;}
+  .edu-leadership .lead-item:last-child{padding-bottom:0;}
+  @media(max-width:540px){
+    .edu-card{padding:22px;}
+    .edu-leadership .lead-item{gap:12px;}
+    .edu-leadership .lead-text .org{font-size:17px;}
+  }
+
+  /* Optional university features and mentions */
+  .edu-mentions{margin-top:22px; padding-top:16px; border-top:1px solid var(--line);}
+  .edu-mentions summary{cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--indigo); padding:4px 0;}
+  .edu-mentions summary:focus-visible{outline:2px solid var(--indigo); outline-offset:4px;}
+  .edu-mentions ul{list-style:none; padding:0; margin:16px 0 0; display:grid; gap:16px;}
+  .edu-mentions li{font-size:13px; line-height:1.6;}
+  .edu-mentions a{color:var(--indigo); text-underline-offset:3px;}
+  .edu-mentions p{margin:3px 0 0; color:var(--ink-soft); font-size:12px;}
+  .edu-mentions figure{margin:0; display:flex; align-items:center; gap:12px;}
+  .edu-mentions figure > a{flex:none;}
+  .edu-mentions img{display:block; width:56px; height:auto; border-radius:4px;}
 
   /* ---------- DYNAMIC WORD-SEARCH BOARD ---------- */
   .ws-board-wrapper {
@@ -425,12 +452,31 @@
   .lead-mark{
     flex:none; width:36px; height:36px; border-radius:var(--radius-sm);
     display:flex; align-items:center; justify-content:center;
-    background:var(--t-lavender); border:1px solid var(--c-lavender);
-    color:var(--c-lavender-dark); font-weight:800; font-size:14px;
+    background:var(--t-sage); border:1px solid #CEDCFA;
+    color:var(--indigo); font-weight:800; font-size:14px;
   }
   .lead-text .org{font-family:'Libre Franklin', sans-serif; font-weight:800; font-size:19px; color:var(--ink);}
   .lead-text .role{font-size:14.5px; font-weight:600; color:var(--ink-soft); margin:2px 0 8px;}
   .lead-text p{font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0; max-width:60ch;}
+
+  .campus-item{border-bottom:1px solid var(--line);}
+  .campus-item:last-child{border-bottom:0;}
+  .campus-summary{display:flex; align-items:center; gap:16px; padding:20px 0; list-style:none; cursor:pointer;}
+  .campus-summary::-webkit-details-marker{display:none;}
+  .campus-summary:focus-visible{outline:2px solid var(--c-sage); outline-offset:4px; border-radius:4px;}
+  .campus-heading{display:flex; flex-direction:column; gap:5px; flex:1; min-width:0;}
+  .campus-org{font-weight:800; font-size:19px;}
+  .campus-role{font-size:14px; font-weight:600; line-height:1.5; color:var(--ink-soft);}
+  .campus-summary .exp-chevron{flex:none; color:var(--indigo);}
+  .campus-item[open] .exp-chevron{transform:rotate(180deg);}
+  .campus-body{padding:0 0 20px 52px; font-size:14px; line-height:1.6; color:var(--ink-soft);}
+  .campus-body ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:9px;}
+  .campus-location{display:block; margin-top:6px; font-size:12px;}
+  @media(max-width:540px){
+    .campus-summary{gap:10px;}
+    .campus-org{font-size:17px;}
+    .campus-body{padding-left:0;}
+  }
 
   /* contact / footer */
   footer{
@@ -483,7 +529,7 @@
   .contact-links a:nth-child(2):hover{background:var(--c-blue); border-color:var(--c-blue); color:#fff;}
   .contact-links a:nth-child(3):hover{background:var(--c-coral); border-color:var(--c-coral); color:#fff;}
 
-  #about, #experience, #projects, #education, #leadership{scroll-margin-top:90px;}
+  #about, #experience, #projects, #education, #leadership, #skills{scroll-margin-top:90px;}
 </style>
 </head>
 <body>
@@ -496,7 +542,7 @@
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
-    <a href="#leadership">Leadership</a>
+    <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
 </div>
@@ -539,11 +585,11 @@
           </div>
           <span class="word">Education</span>
         </a>
-        <a class="tile" href="#leadership">
+        <a class="tile" href="#skills">
           <div class="swatch">
             <svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="8" rx="2" fill="#D2C1FF" stroke="#111" stroke-width="1.2"/><rect x="6" y="17" width="16" height="8" rx="2" fill="#fff" stroke="#111" stroke-width="1.2"/><rect x="25" y="17" width="17" height="8" rx="2" fill="#7A409A" stroke="#111" stroke-width="1.2"/><rect x="6" y="28" width="22" height="8" rx="2" fill="#7A409A" stroke="#111" stroke-width="1.2"/><rect x="31" y="28" width="11" height="8" rx="2" fill="#D2C1FF" stroke="#111" stroke-width="1.2"/></svg>
           </div>
-          <span class="word">Leadership</span>
+          <span class="word">Skills</span>
         </a>
         <a class="tile" href="#contact">
           <div class="swatch">
@@ -580,13 +626,6 @@
         </p>
       </div>
     </div>
-    <ul class="honors fade">
-      <li>Dean's List</li>
-      <li>James Scholar Honors</li>
-      <li>Engineering City Scholar</li>
-      <li>CS Research Scholar &amp; Student Ambassador</li>
-      <li>Top 1% Globally, IMC Prosperity (IMC Trading)</li>
-    </ul>
   </section>
 
   <section id="experience">
@@ -596,6 +635,24 @@
     </div>
 
     <div class="exp-list fade">
+      <details class="exp-item">
+        <summary class="exp-summary">
+          <div class="exp-head-main">
+            <div class="org">Dow Inc.</div>
+            <div class="role">Incoming Software Engineer Intern · Champaign, IL</div>
+          </div>
+          <div class="exp-head-side">
+            <div class="when">Jan 2027 – May 2027</div>
+            <div class="exp-chevron">▼</div>
+          </div>
+        </summary>
+        <div class="exp-body">
+          <ul>
+            <li>Incoming software engineering intern working on <b>data platforms and end-to-end data pipelines</b> for Dow at the University of Illinois Research Park.</li>
+          </ul>
+        </div>
+      </details>
+
       <details class="exp-item">
         <summary class="exp-summary">
           <div class="exp-head-main">
@@ -659,8 +716,8 @@
       <details class="exp-item">
         <summary class="exp-summary">
           <div class="exp-head-main">
-            <div class="org">Department of Statistics, UIUC</div>
-            <div class="role">Course Assistant</div>
+            <div class="org">University of Illinois Urbana-Champaign</div>
+            <div class="role">Undergraduate Teaching Assistant · Urbana, IL</div>
           </div>
           <div class="exp-head-side">
             <div class="when">Aug 2024 – Present</div>
@@ -669,8 +726,8 @@
         </summary>
         <div class="exp-body">
           <ul>
-            <li>Instructed 200+ students in data analytics, visualization, and machine learning using NumPy, SciPy, and pandas.</li>
-            <li>Engineered 3+ full-stack sites (JS/HTML/CSS, MySQL) serving 11,000+ faculty and students annually.</li>
+            <li><b>CS 421 (Compilers) · Undergraduate Teaching Assistant:</b> Help 200+ students debug Haskell compilers, parsers, and type inference algorithms.</li>
+            <li><b>STAT 107 (Data Science) · Undergraduate Teaching Assistant:</b> Teach 400+ students statistical inference, simulation, and machine learning using Python, SciPy, and pandas.</li>
           </ul>
         </div>
       </details>
@@ -778,6 +835,17 @@
       <div class="school">University of Illinois Urbana-Champaign</div>
       <div class="degree">B.S. Computer Science and Mathematics, Minor in Statistics — Aug 2023 – May 2027</div>
       <div class="gpa">GPA 3.94 / 4.0</div>
+      <div class="edu-honors">
+        <h4>Honors &amp; programs</h4>
+        <ul>
+          <li>Dean's List</li>
+          <li>James Scholar</li>
+          <li>Engineering City Scholar</li>
+          <li>Computer Science Student Ambassador &amp; Research Scholar</li>
+          <li>IMC Prosperity · Top 1% globally (team)</li>
+        </ul>
+      </div>
+      <h4 class="coursework-label">Relevant coursework</h4>
       <div class="chip-row">
         <span class="chip">Applied Machine Learning</span>
         <span class="chip">Systems Programming</span>
@@ -791,9 +859,72 @@
         <span class="chip">Linear Algebra</span>
         <span class="chip">Advanced Statistics &amp; Probability (Bayesian Modeling)</span>
       </div>
+      <details class="edu-mentions">
+        <summary>Features &amp; mentions</summary>
+        <ul>
+          <li>
+            <a href="https://siebelschool.illinois.edu/broadening-participation-computing/programs/csambassadors/participants/70393" target="_blank" rel="noopener">Computer Science Student Ambassador &amp; Research Scholar profile ↗</a>
+            <p>Student Ambassador &amp; Research Scholar, Siebel School.</p>
+          </li>
+          <li>
+            <a href="https://atlas.illinois.edu/spotlight/student/prisha-singh" target="_blank" rel="noopener">ATLAS student spotlight ↗</a>
+            <p>A look at my web development internship, working on websites and accessibility for LAS.</p>
+          </li>
+          <li>
+            <figure>
+              <a href="assets/illinois-cs-feature.png" target="_blank" rel="noopener" aria-label="View the full Grainger feature graphic">
+                <img src="assets/illinois-cs-feature.png" width="896" height="1132" loading="lazy" alt="Prisha pictured in a Grainger College of Engineering computer science graphic.">
+              </a>
+              <figcaption><a href="assets/illinois-cs-feature.png" target="_blank" rel="noopener">Siebel School &amp; Grainger feature ↗</a><p>A familiar face in an Illinois computer science graphic. <a href="https://www.instagram.com/p/Ddo1UPdlK3q/?hl=en&amp;img_index=1" target="_blank" rel="noopener">View on Instagram ↗</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/feed/update/urn:li:activity:7508581202048520194/" target="_blank" rel="noopener">On LinkedIn ↗</a></p></figcaption>
+            </figure>
+          </li>
+          <li>City Scholars: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7431853537367605248/" target="_blank" rel="noopener">Post 1 ↗</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7443345406207447040/" target="_blank" rel="noopener">Post 2 ↗</a></li>
+          <li><a href="https://github.com/Advay-K1/IMC_Prosperity" target="_blank" rel="noopener">IMC Prosperity · team repository ↗</a><p>From the team I participated with in the trading competition.</p></li>
+          <li>
+            <a href="https://publish.illinois.edu/prishasingh/" target="_blank" rel="noopener">My Illinois website · sophomore-year snapshot ↗</a>
+            <p>My older campus website, kept as a little time capsule of what I was learning and working on sophomore year.</p>
+          </li>
+        </ul>
+      </details>
     </div>
 
-    <div class="section-head fade" style="margin-top:64px;">
+    <div class="edu-card edu-leadership fade" id="leadership" aria-labelledby="leadership-title">
+      <h3 class="school" id="leadership-title">Campus Involvement</h3>
+      <details class="campus-item">
+        <summary class="campus-summary">
+          <span class="lead-mark" aria-hidden="true">01</span>
+          <span class="campus-heading"><span class="campus-org">Women in Computer Science</span><span class="campus-role">Corporate Committee Board Member · Aug 2023 – Aug 2024</span></span>
+          <span class="exp-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="campus-body"><ul><li>Secured $25K+ in corporate partnerships for 100+ female members of Women in Computer Science at UIUC via outreach to Google, Uber, and IMC Trading.</li></ul></div>
+      </details>
+      <details class="campus-item">
+        <summary class="campus-summary">
+          <span class="lead-mark" aria-hidden="true">02</span>
+          <span class="campus-heading"><span class="campus-org">Disruption Lab</span><span class="campus-role">Technical Project Manager · Jan 2024 – Dec 2024</span></span>
+          <span class="exp-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="campus-body"><ul><li>Led a team of 6 in the Gies College of Business Disruption Lab; designed an agentic AI chatbot for diabetes patients for client OSF Healthcare using AWS Lambda.</li></ul></div>
+      </details>
+      <details class="campus-item">
+        <summary class="campus-summary">
+          <span class="lead-mark" aria-hidden="true">03</span>
+          <span class="campus-heading"><span class="campus-org">CS 124</span><span class="campus-role">Project Manager · Aug 2024 – Dec 2024</span></span>
+          <span class="exp-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="campus-body"><ul><li>Helped CS 124 students engage with the community and explore their interests through hands-on programming.</li><li>Supported practical programming skill development and provided in-depth mentorship.</li></ul></div>
+      </details>
+      <details class="campus-item">
+        <summary class="campus-summary">
+          <span class="lead-mark" aria-hidden="true">04</span>
+          <span class="campus-heading"><span class="campus-org">Applied Technologies for Learning in the Arts &amp; Sciences (ATLAS)</span><span class="campus-role">Web Development Intern · Aug 2024 – Dec 2024</span></span>
+          <span class="exp-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="campus-body"><ul><li>Designed, developed, and modified websites using Adobe Dreamweaver, Drupal, WordPress, HTML, CSS, and JavaScript.</li><li>Tested websites for accessibility, trained clients on content management, and created documentation for future developers.</li></ul></div>
+      </details>
+    </div>
+
+    <div class="section-head fade" id="skills" style="margin-top:64px;">
       <span class="badge b-ink"></span>
       <h2 style="font-size:26px;">Skills</h2>
     </div>
@@ -833,30 +964,7 @@
     </div>
   </section>
 
-  <section id="leadership">
-    <div class="section-head fade">
-      <span class="badge b-lavender"></span>
-      <h2>Technical Leadership</h2>
-    </div>
-    <div class="fade">
-      <div class="lead-item">
-        <div class="lead-mark">01</div>
-        <div class="lead-text">
-          <div class="org">Women in Computer Science, UIUC</div>
-          <div class="role">Corporate Committee Board Member · Aug 2023 – Aug 2024</div>
-          <p>Secured $25K+ in corporate partnerships for 100+ female members via outreach to Google, Uber, and IMC Trading.</p>
-        </div>
-      </div>
-      <div class="lead-item">
-        <div class="lead-mark">02</div>
-        <div class="lead-text">
-          <div class="org">Disruption Lab, Gies College of Business</div>
-          <div class="role">Technical Project Manager · Jan 2024 – Dec 2024</div>
-          <p>Led a team of 6; designed an agentic AI chatbot for diabetes patients for client OSF Healthcare using AWS Lambda.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+
 </div>
 
 <footer id="contact">
